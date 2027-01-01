@@ -67,7 +67,7 @@ function book(preference = stream.value) {
 $('#tasks').innerHTML = ['Collect school marksheets', 'Prepare photo and signature scans', 'Keep ID documents ready', 'Save entrance scorecards if required', 'Check deadlines and application fees'].map((x, i) => `<label><input type="checkbox" ${localStorage['task' + i] === 'true' ? 'checked' : ''}>${x}</label>`).join('')
 function update() { let n = $('#tasks').querySelectorAll(':checked').length; $('#arc').style.strokeDashoffset = 100 - 20 * n; $('#percent').textContent = n * 20 + '%'; $('#count').textContent = n === 5 ? 'All five items ready' : n + ' of 5 complete' }
 update()
-document.addEventListener('click', e => { if (!e.target.closest('.menu')) nav.classList.remove('open') })
+document.addEventListener('click', e => { if (!e.target.closest('header')) nav.classList.remove('open') })
 let observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show') }), { rootMargin: '0px 0px 60px' })
 document.querySelectorAll('section:not(.hero)').forEach(el => { el.classList.add('reveal'); observer.observe(el) })
 function highlight() { nav.querySelectorAll('a[href^="#"]').forEach(a => { const section = $(a.hash); if (section) a.classList.toggle('active', section.getBoundingClientRect().top <= 140 && section.getBoundingClientRect().bottom > 140) }) }
@@ -193,3 +193,105 @@ const statObserver = new IntersectionObserver(([entry]) => {
 statObserver.observe($('#stats'))
 
 const fromAbout = new URLSearchParams(location.search); if (fromAbout.has('stream') && courses.includes(fromAbout.get('stream'))) filterBy(fromAbout.get('stream')); if (fromAbout.get('action') === 'shortlist') shortlist(); if (fromAbout.has('action') || fromAbout.has('stream')) history.replaceState(null, '', location.pathname + location.hash);
+
+const aidSchemes = [
+  {
+    tag: 'National Merit Loan',
+    title: 'PM-Vidyalaxmi Education Loan',
+    stats: [['Up to ₹10L', 'Loan coverage for designated institutions'], ['3% – 100%', 'Interest concession for eligible incomes']],
+    points: [
+      'Merit-based institutional funding without requiring collateral or a third-party guarantor.',
+      'Open across income brackets for students securing admission to recognised institutions.',
+      'Families earning up to ₹8 lakh/year can qualify for a 3% interest subsidy, with full moratorium relief under ₹4.5 lakh (CSIS).'
+    ]
+  },
+  {
+    tag: 'State Credit Support',
+    title: 'Bihar Student Credit Card (BSCC)',
+    stats: [['Up to ₹4L', 'Covers tuition & academic expenses'], ['1% – 4%', 'Concessional simple interest rate']],
+    points: [
+      'Available for eligible general, technical and professional degree programmes.',
+      '4% simple interest for general applicants; reduced to 1% for women, transgender and differently-abled students.',
+      'Requires Bihar domicile along with verified admission and academic records.'
+    ]
+  },
+  {
+    tag: 'State & Central Grant',
+    title: 'Post-Matric Scholarship (SC / ST / OBC / EBC)',
+    stats: [['Tuition + Stipend', 'Fee & maintenance allowance support'], ['₹2.5L / yr', 'Typical family income ceiling']],
+    points: [
+      'Designed for SC, ST, BC and EBC students continuing higher studies after Class 10.',
+      'Helps cover compulsory institution fees alongside maintenance allowances.',
+      'Apply via official government scholarship portals with income, caste and admission documents.'
+    ]
+  }
+]
+const aidPanel = $('#aid-panel')
+let activeAid = -1, aidAnim
+function renderAid(s) {
+  aidPanel.innerHTML = `<div class="aid-content"><div class="aid-kicker"><span class="aid-pill">${s.tag}</span></div><h3>${s.title}</h3><div class="aid-stat-strip">${s.stats.map(([v, l]) => `<div class="aid-stat"><strong>${v}</strong><span>${l}</span></div>`).join('')}</div><ul class="aid-points">${s.points.map(p => `<li>${p}</li>`).join('')}</ul><button class="aid-cta" onclick="book()">Check eligibility with a counsellor <span aria-hidden="true">→</span></button></div>`
+}
+function showAid(i, animate = true) {
+  if (!aidPanel || i === activeAid) return
+  activeAid = i
+  document.querySelectorAll('.aid-tab').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)))
+  const s = aidSchemes[i]
+  if (!animate || motion.matches || !aidPanel.firstElementChild) {
+    renderAid(s)
+    return
+  }
+  if (aidAnim) aidAnim.cancel()
+  const currentEl = aidPanel.firstElementChild
+  aidAnim = currentEl.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 130, easing: 'ease-out', fill: 'forwards' })
+  aidAnim.onfinish = () => {
+    if (activeAid !== i) return
+    renderAid(s)
+    aidAnim = aidPanel.firstElementChild.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 260, easing: 'cubic-bezier(.22, 1, .36, 1)' })
+  }
+}
+document.querySelectorAll('.aid-tab').forEach(b => b.onclick = () => showAid(Number(b.dataset.aid), true))
+showAid(0, false)
+
+const testimonials = [
+  { init: 'AM', name: 'Aarav Mehta', role: 'B.Tech Aspirant · Pune', tag: 'Engineering Shortlist', quote: 'Comparing tuition, hostel costs and branch options side by side saved us weeks of confusion before counselling.' },
+  { init: 'SN', name: 'Sunita Nair', role: 'Parent · Bengaluru', tag: '1-to-1 Counselling', quote: 'Our counsellor helped us narrow down three realistic medical and allied-health options well within our family budget.' },
+  { init: 'RK', name: 'Rohit Kumar', role: 'BCA Student · Patna', tag: 'BSCC Loan Guidance', quote: 'Getting clarity on the Bihar Student Credit Card documents and interest concession made my admission stress-free.' },
+  { init: 'RV', name: 'Riya Verma', role: 'BBA LLB Applicant · Jaipur', tag: 'Checklist & Deadlines', quote: 'Having my college shortlist, fee estimates and application checklist in one place kept every deadline on track.' },
+  { init: 'AK', name: 'Ananya Kulkarni', role: 'MBA Candidate · Hyderabad', tag: 'Management Admissions', quote: 'The stream comparison and honest fee breakdown helped me pick a campus with strong placements and zero hidden surprises.' }
+]
+const testiTrack = $('#testi-track'), testiDots = $('#testi-dots'), testiPrev = $('#testi-prev'), testiNext = $('#testi-next')
+if (testiTrack) {
+  testiTrack.innerHTML = testimonials.map(t => `<article class="testi-card"><div class="testi-meta"><span class="testi-stars" aria-label="5 out of 5 stars">★★★★★</span><span class="testi-tag">${t.tag}</span></div><p>“${t.quote}”</p><div class="testi-author"><span class="testi-avatar" aria-hidden="true">${t.init}</span><div><strong>${t.name}</strong><small>${t.role}</small></div></div></article>`).join('')
+  const stepSize = () => (testiTrack.firstElementChild?.offsetWidth || 320) + 22
+  const pageCount = () => {
+    const visible = innerWidth > 1020 ? 3 : innerWidth > 680 ? 2 : 1
+    return Math.max(1, testimonials.length - visible + 1)
+  }
+  let testiTimer
+  function syncTesti() {
+    const idx = Math.min(pageCount() - 1, Math.round(testiTrack.scrollLeft / stepSize()))
+    if (testiDots.children.length !== pageCount()) {
+      testiDots.innerHTML = Array.from({ length: pageCount() }, (_, k) => `<button type="button" aria-label="Go to testimonial ${k + 1}" aria-current="${k === idx}" onclick="goTesti(${k})"></button>`).join('')
+    } else {
+      [...testiDots.children].forEach((d, k) => d.setAttribute('aria-current', String(k === idx)))
+    }
+    testiPrev.disabled = testiTrack.scrollLeft < 4
+    testiNext.disabled = testiTrack.scrollLeft + testiTrack.clientWidth >= testiTrack.scrollWidth - 4
+  }
+  window.goTesti = k => testiTrack.scrollTo({ left: k * stepSize(), behavior: motion.matches ? 'instant' : 'smooth' })
+  testiPrev.onclick = () => testiTrack.scrollBy({ left: -stepSize(), behavior: motion.matches ? 'instant' : 'smooth' })
+  function advanceTesti() {
+    if (testiTrack.scrollLeft + testiTrack.clientWidth >= testiTrack.scrollWidth - 4) goTesti(0)
+    else testiTrack.scrollBy({ left: stepSize(), behavior: motion.matches ? 'instant' : 'smooth' })
+  }
+  testiNext.onclick = advanceTesti
+  testiTrack.addEventListener('scroll', syncTesti, { passive: true })
+  addEventListener('resize', syncTesti)
+  syncTesti()
+  if (!motion.matches) {
+    const startAuto = () => { clearInterval(testiTimer); testiTimer = setInterval(advanceTesti, 5200) }
+    startAuto()
+    testiTrack.closest('#testimonials').addEventListener('mouseenter', () => clearInterval(testiTimer))
+    testiTrack.closest('#testimonials').addEventListener('mouseleave', startAuto)
+  }
+}

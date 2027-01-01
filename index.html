@@ -826,7 +826,7 @@
                         d="M1 10Q12 10 22 20V43Q13 33 1 33ZM47 10Q36 10 26 20V43Q35 33 47 33ZM24 15 16 7 24 0 32 7Z" />
                 </svg><span>College Career <span>Trust</span></span></a>
             <nav><a href="#home" class="active">Home</a><a href="about.html">About Us</a><a
-                    href="colleges.html">Colleges</a><a href="contact.html">Contact Us</a>
+                    href="colleges.html">Colleges</a><div class="nav-courses"><button type="button" class="nav-drop" aria-expanded="false" aria-haspopup="true">Courses <span aria-hidden="true">▾</span></button><div class="mega-menu" hidden></div></div><a href="contact.html">Contact Us</a>
             </nav>
             <div class="row"><button class="saved" aria-label="Shortlist" onclick="shortlist()"
                     data-icon="bookmark"></button><button class="btn" onclick="book()">Book counselling</button><button
@@ -1017,6 +1017,52 @@
             <div class="campus-pages" role="group" aria-label="Campus slides"></div>
             <span class="campus-status" aria-live="polite" aria-atomic="true"></span>
         </section>
+        <section id="scholarships" aria-labelledby="aid-heading">
+            <div class="wrap aid-layout">
+                <div class="aid-nav">
+                    <span class="season">Funding &amp; aid desk</span>
+                    <h2 id="aid-heading">Plan your <i>education funding</i></h2>
+                    <p>Don’t let tuition hold back your shortlist. Compare central, state and category support with our
+                        counsellors.</p>
+                    <div class="aid-tabs" role="tablist" aria-label="Funding schemes">
+                        <button type="button" class="aid-tab" role="tab" aria-selected="true" data-aid="0">
+                            <span class="aid-index">01</span>
+                            <span><strong>PM-Vidyalaxmi Education Loan</strong><small>National Merit Loan · Up to ₹10L</small></span>
+                            <span class="aid-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <button type="button" class="aid-tab" role="tab" aria-selected="false" data-aid="1">
+                            <span class="aid-index">02</span>
+                            <span><strong>Bihar Student Credit Card (BSCC)</strong><small>State Credit Support · Up to ₹4L</small></span>
+                            <span class="aid-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <button type="button" class="aid-tab" role="tab" aria-selected="false" data-aid="2">
+                            <span class="aid-index">03</span>
+                            <span><strong>Post-Matric Scholarship</strong><small>SC / ST / OBC / EBC · Tuition + Stipend</small></span>
+                            <span class="aid-arrow" aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="aid-stage" role="tabpanel" aria-live="polite">
+                    <div class="aid-panel" id="aid-panel"></div>
+                </div>
+            </div>
+        </section>
+        <section id="testimonials" aria-roledescription="carousel" aria-labelledby="testi-heading">
+            <div class="wrap">
+                <div class="head testi-head">
+                    <div>
+                        <span class="season">Student &amp; parent stories</span>
+                        <h2 id="testi-heading">Trusted by <i>students &amp; families</i></h2>
+                    </div>
+                    <div class="testi-controls">
+                        <button type="button" id="testi-prev" aria-label="Previous testimonial">‹</button>
+                        <button type="button" id="testi-next" aria-label="Next testimonial">›</button>
+                    </div>
+                </div>
+                <div class="testi-track" id="testi-track"></div>
+                <div class="testi-dots" id="testi-dots" role="group" aria-label="Testimonial slides"></div>
+            </div>
+        </section>
         <section class="wrap split" id="faq">
             <article><span class="season">Student help</span>
                 <h2>Frequently asked<br><i>questions</i></h2><button class="pill" data-icon="headset"
@@ -1091,6 +1137,7 @@
     <script src="app.js"></script>
     <script src="embers.js"></script>
     <script src="catalogue.js"></script>
+    <script src="courses-menu.js"></script>
 </body>
 
 </html>

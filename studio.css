@@ -15,6 +15,7 @@ p {
 
 header {
     position: fixed;
+    z-index: 50;
     width: 100%;
     color: white;
     background: rgb(23 27 35 / .38);
@@ -942,3 +943,22 @@ footer p {
         display: none
     }
 }
+
+/* Full-Width Frosted-Glass Courses Mega-Menu */
+.nav-courses{position:static;display:inline-flex;align-items:center}
+.nav-drop{display:inline-flex;align-items:center;gap:5px;font:inherit;color:inherit;background:none;border:0;padding:12px 0;cursor:pointer;transition:color .25s}
+.nav-courses.open .nav-drop,.nav-drop:hover{color:var(--tangerine)}
+.nav-drop span{font-size:12px;transition:transform .25s}
+.nav-courses.open .nav-drop span{transform:rotate(180deg)}
+.mega-menu[hidden]{display:none!important}
+.mega-menu{position:absolute;top:100%;left:0;width:100%;padding:28px 0 32px;background:linear-gradient(180deg,#1b202bf2,#141821fa);color:white;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff26;box-shadow:0 24px 60px #00000055;transform:translateZ(0);z-index:60;animation:megaIn .2s ease both}
+.mega-menu:before{content:"";position:absolute;left:0;right:0;top:-42px;height:42px}
+.mega-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
+.mega-group{display:flex;flex-direction:column;gap:10px}
+.mega-title{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--tangerine);padding-bottom:8px;border-bottom:1px solid #ffffff1c;text-transform:uppercase}
+.mega-links{display:grid;gap:6px}
+.mega-link-item{display:inline-flex;align-items:center;font-size:13.5px;font-weight:500;color:#e2e8f0;line-height:1.45;width:fit-content;transition:color .2s,transform .2s}
+.mega-link-item:hover{color:var(--tangerine);transform:translateX(3px)}
+@keyframes megaIn{from{opacity:0}to{opacity:1}}
+@media(max-width:1190px){.nav-courses{display:grid;width:100%}.nav-drop{justify-content:space-between;width:100%;padding:4px 0}.mega-menu{position:static;width:100%;margin-top:8px;padding:16px;border-radius:14px;border:1px solid #ffffff20;animation:none}.mega-menu:before{display:none}.mega-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:560px){.mega-cols{grid-template-columns:1fr}}
