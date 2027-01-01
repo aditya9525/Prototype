@@ -1,0 +1,67 @@
+#courses{position:relative;isolation:isolate}
+#courses{background:linear-gradient(110deg,var(--ice),var(--ice))}
+#courses:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--white),var(--ice))}
+#courses .courses button,#results .card,.pathway article,#tasks label,#colleges .filters{--edge:inset 0 1px 1px #FFFFFFee,inset 0 -1px 1px #FFFFFF66;backdrop-filter:blur(18px) saturate(132%);-webkit-backdrop-filter:blur(18px) saturate(132%);border:1px solid #FFFFFFc9;background:linear-gradient(135deg,#FFFFFFb8,#FFFFFF4a);box-shadow:var(--edge),0 12px 30px #123D9110;transition:transform .4s,box-shadow .4s,background-color .4s}
+#courses .courses{gap:clamp(10px,1vw,22px)}
+#courses .courses button{border-radius:25px;padding:7px;align-self:stretch;display:flex;flex-direction:column;justify-content:start;font-size:clamp(15px,1.22vw,21px);gap:0}
+#courses .still{width:100%;margin-bottom:0;border-radius:19px}
+#courses .courses button span:last-child{margin:auto 0;padding:15px 0 10px}
+#courses .courses button:hover,#results .card:hover{box-shadow:var(--edge),0 18px 34px #123D9123;transform:translateY(-7px);background-color:#FFFFFF55}
+#colleges{background:var(--ice)}
+#colleges .filters input,#colleges .filters select{background-color:transparent}
+#colleges input::placeholder{color:var(--royal)}
+#results .labels span{background:#FFFFFF85;border:1px solid #FFFFFFbb}
+#guide{padding-bottom:clamp(48px,4.4vw,76px)}
+#guide .pathway article{
+  background:linear-gradient(125deg,var(--white),var(--ice));
+  background-size:100% 100%,125% 125%,100% 100%;
+  border-color:#123D9126;
+  overflow:hidden;
+  transition:background-position .65s ease,box-shadow .4s,border-color .4s
+}
+#guide .pathway article:is(:hover,:focus-within){
+  transform:none;
+  background-position:0 0,100% 55%,0 0;
+  border-color:var(--tangerine);
+  box-shadow:var(--edge),0 12px 26px #123D9118
+}
+.pathway article svg{border:1px solid #FFFFFFdd;background:#FFFFFF80;box-shadow:inset 0 2px 0 #FFFFFF99,0 6px 12px #123D9109}
+#checklist .prep{background:radial-gradient(ellipse at 5% 0%,var(--royal),transparent 55%),radial-gradient(ellipse at 91% 90%,#123D9188,transparent 52%),var(--royal);color:var(--white)}
+#checklist .prep:before{background:radial-gradient(ellipse 28% 33% at 41% 62%,#FF781F2e,transparent),radial-gradient(ellipse 25% 27% at 74% 41%,#FF781F33,transparent)}
+#checklist .season,#checklist i{color:var(--tangerine)}
+#checklist .completion p{color:var(--ice)}
+#tasks label{color:white;background:linear-gradient(115deg,#FFFFFF21,#FFFFFF0a);border-color:#FFFFFF42;box-shadow:inset 0 1px #FFFFFF22,0 6px 16px #123D9114}
+#tasks label:hover{background-color:#FFFFFF1c;transform:translateX(5px)}
+#tasks label:has(:checked){color:var(--ice);background:#FF781F26;border-color:#FF781F77;box-shadow:inset 3px 0 var(--tangerine)}
+#tasks input{background:#123D914a;border-color:#F3F7FFa6}
+#tasks input:checked{background:var(--tangerine);border-color:var(--tangerine);box-shadow:0 0 18px #FF781F84}
+#tasks input:checked:after{border-color:var(--royal)}
+#checklist .ring svg{stroke:#FFFFFF40}
+#checklist #arc{stroke:var(--tangerine);filter:drop-shadow(0 0 4px var(--tangerine))}
+#checklist .ring:before{border-color:#FF781F80}
+#checklist .ring:after{background:radial-gradient(circle at 50% 4px,var(--tangerine) 3px,transparent 4px),radial-gradient(circle at 50% calc(100% - 4px),var(--tangerine) 3px,transparent 4px)}
+.sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+@media(max-width:850px){#colleges .filters select{background-color:#FFFFFFbb}}
+@media(max-width:640px){#courses .courses button{font-size:16px}#courses .courses button span:last-child{padding:11px 0 6px}}
+
+/* Campus counselling banner */
+#cta.campus{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;background:var(--ink);color:white;padding:0;margin-bottom:clamp(56px,6vw,104px)}
+.campus img,.campus:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 44%;z-index:-2}
+.campus:after{content:"";z-index:-1;background:linear-gradient(90deg,#171B23f5 0%,#171B23ea 22%,#171B23bb 35%,#171B2333 51%,transparent 62%)}
+.campus-copy{padding:clamp(50px,4.3vw,78px) 0 clamp(50px,4.3vw,78px) 6%;width:47%}
+#cta .season{color:var(--tangerine);margin-bottom:21px}
+#cta h2{font-size:clamp(42px,4.15vw,72px);line-height:1.01}
+#cta em{color:var(--tangerine);font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:1.1em;letter-spacing:-.05em}
+#cta p{color:var(--ice);font-size:clamp(16px,1.2vw,19px);max-width:420px;margin:20px 0 28px;text-wrap:pretty}
+#cta .btn{background:var(--tangerine);border:none;color:var(--royal)}
+#cta .btn:hover,#cta .btn:focus-visible{background:white;box-shadow:0 6px 30px #FF781F30}
+@media(prefers-reduced-motion:no-preference){
+.campus.in-motion img{animation:campusPan 16s ease-in-out infinite alternate}
+.campus.in-motion .campus-copy>*{animation:arrive .7s backwards}
+.campus.in-motion .campus-copy h2{animation-delay:.1s}
+.campus.in-motion .campus-copy p{animation-delay:.2s}
+.campus.in-motion .campus-copy button{animation-delay:.3s}
+@keyframes campusPan{to{transform:scale(1.045)}}
+}
+@media(max-width:1100px){.campus img{object-position:75% 44%}.campus-copy{padding:42px 0 42px 5%}.campus:after{background:linear-gradient(90deg,#171B23fa,#171B23d9 38%,transparent 62%)}}
+@media(max-width:920px){#cta.campus{border-radius:24px}.campus img{height:clamp(240px,51vw,408px);object-position:94% 36%;transform-origin:75% 50%}.campus:after{height:clamp(241px,51.2vw,410px);background:linear-gradient(transparent 60%,var(--royal) 99%)}.campus-copy{padding:clamp(210px,46vw,368px) 6% 36px;width:100%}#cta h2{font-size:clamp(36px,8.4vw,52px)}#cta .season{margin-bottom:15px}#cta p{margin:16px 0 22px;max-width:500px}#cta .btn{padding:14px 21px;font-size:15px}}

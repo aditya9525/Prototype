@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>About Us | Admission Shell</title>
+    <style>
+        :root {
+            --royal: #123D91;
+            --tangerine: #FF781F;
+            --ice: #F3F7FF;
+            --white: #FFFFFF
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px
+        }
+
+        body {
+            margin: 0;
+            font: 16px/1.55 Arial, sans-serif;
+            color: var(--royal);
+            --p: var(--royal);
+            --soft: var(--ice)
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+            color: inherit
+        }
+
+        button,
+        a,
+        summary,
+        select {
+            cursor: pointer
+        }
+
+        button,
+        a {
+            text-decoration: none;
+            background: none;
+            border: none;
+            color: inherit;
+            padding: 0;
+            transition: .25s
+        }
+
+        button:hover,
+        a:hover {
+            color: var(--p)
+        }
+
+        button:active {
+            scale: .96
+        }
+
+        svg {
+            width: 21px;
+            height: 21px;
+            vertical-align: middle;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .wrap {
+            width: min(88%, 1240px);
+            margin: auto
+        }
+
+        .row,
+        nav,
+        .brand,
+        .actions,
+        .btn,
+        .head {
+            display: flex;
+            align-items: center;
+            gap: 22px
+        }
+
+        .head,
+        header .row {
+            justify-content: space-between
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: #FFFFFFf5;
+            border-bottom: 1px solid #123D9126;
+            backdrop-filter: blur(12px)
+        }
+
+        header .row {
+            height: 82px
+        }
+
+        .brand {
+            font-size: 24px;
+            letter-spacing: -1.2px;
+            font-weight: 800;
+            gap: 7px
+        }
+
+        .brand span span,
+        h1 em {
+            color: var(--p);
+            font-style: normal
+        }
+
+        .brand svg {
+            width: 42px;
+            height: 44px
+        }
+
+        nav {
+            gap: clamp(20px, 2.6vw, 46px);
+            font-size: 15px;
+            font-weight: 600
+        }
+
+        nav a.active {
+            color: var(--p);
+            position: relative
+        }
+
+        nav a.active:after {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 20%;
+            width: 60%;
+            height: 3px;
+            background: var(--p);
+            border-radius: 8px
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            gap: 10px;
+            border-radius: 13px;
+            font-weight: 600;
+            padding: 16px 24px;
+            background: var(--p);
+            color: white;
+            border: 1px solid var(--p)
+        }
+
+        .btn:hover {
+            background: var(--royal);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px #123D9124
+        }
+
+        .outline {
+            background: white;
+            border-color: #123D9126;
+            color: var(--royal)
+        }
+
+        header .btn {
+            padding: 12px 20px;
+            font-size: 15px
+        }
+
+        .menu {
+            display: none
+        }
+
+        .saved {
+            position: relative
+        }
+
+        .saved b {
+            position: absolute;
+            right: -9px;
+            top: -6px;
+            font-size: 12px;
+            background: var(--tangerine);
+            color: white;
+            border-radius: 20px;
+            min-width: 18px
+        }
+
+        section {
+            padding: 86px 0
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 51% 49%;
+            align-items: center;
+            padding: clamp(38px, 4vw, 68px) 0;
+            min-height: 550px
+        }
+
+        .hero img {
+            width: 100%;
+            display: block;
+            animation: float 6s ease-in-out infinite
+        }
+
+        .hero article {
+            animation: enter .8s both
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 30px;
+            background: var(--ice);
+            font-size: 14px;
+            color: var(--royal);
+            font-weight: bold
+        }
+
+        .badge svg {
+            width: 18px
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0
+        }
+
+        h1 {
+            font-size: clamp(60px, 6.35vw, 90px);
+            line-height: 1.02;
+            letter-spacing: -.065em;
+            margin: 24px 0 30px
+        }
+
+        h1 em {
+            position: relative;
+            white-space: nowrap
+        }
+
+        h1 em svg {
+            position: absolute;
+            bottom: -.14em;
+            left: 1%;
+            width: 59%;
+            height: .18em;
+            stroke: var(--tangerine);
+            stroke-width: 6;
+            stroke-dasharray: 360;
+            animation: draw 1s .5s both
+        }
+
+        p {
+            color: var(--royal)
+        }
+
+        .hero p {
+            font-size: clamp(17px, 1.4vw, 20px);
+            max-width: 480px;
+            line-height: 1.6;
+            margin-bottom: 31px
+        }
+
+        .actions {
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .soft {
+            background: var(--soft)
+        }
+
+        h2 {
+            font-size: clamp(34px, 3.4vw, 50px);
+            letter-spacing: -.05em;
+            line-height: 1.12;
+            margin-bottom: 18px
+        }
+
+        h3 {
+            letter-spacing: -.035em;
+            font-size: 22px
+        }
+
+        .streams {
+            text-align: center;
+            padding: 60px 0 72px
+        }
+
+        .streams h2 {
+            font-size: clamp(32px, 3vw, 44px);
+            margin-bottom: 36px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 32px
+        }
+
+        .courses {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px
+        }
+
+        .courses button,
+        .card,
+        dialog {
+            background: white;
+            border: 1px solid #123D9126;
+            border-radius: 22px;
+            overflow: hidden
+        }
+
+        .courses button {
+            padding: 18px 4px 24px;
+            font-weight: 600
+        }
+
+        .courses img {
+            display: block;
+            width: 68%;
+            max-width: 120px;
+            margin: auto auto 10px;
+            transition: .4s;
+            mix-blend-mode: multiply
+        }
+
+        .courses button:hover img {
+            transform: rotate(-9deg) scale(1.13)
+        }
+
+        .courses button:hover,
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 26px #123D9110
+        }
+
+        .card {
+            transition: .3s
+        }
+
+        .card>img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 2;
+            object-fit: cover
+        }
+
+        .pad {
+            padding: 22px
+        }
+
+        .card p {
+            margin: 5px 0 16px
+        }
+
+        .link {
+            font-weight: bold;
+            color: var(--p)
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin-top: 26px;
+            flex-wrap: wrap
+        }
+
+        input,
+        select {
+            padding: 13px 17px;
+            border: 1px solid #123D9126;
+            border-radius: 12px;
+            background: white;
+            min-width: 0
+        }
+
+        select {
+            appearance: none;
+            padding-right: 42px;
+            background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' stroke='%23123D91' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center
+        }
+
+        input {
+            flex: 1
+        }
+
+        .save[aria-pressed=true] svg {
+            fill: var(--p);
+            color: var(--p)
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 8%
+        }
+
+        .split img {
+            width: 100%;
+            border-radius: 30px
+        }
+
+        .split p {
+            font-size: 18px;
+            margin-bottom: 24px
+        }
+
+        .tag {
+            display: block;
+            font-weight: bold;
+            color: var(--p);
+            margin-bottom: 14px
+        }
+
+        .steps {
+            border-top: 1px solid #123D9126;
+            padding-top: 32px
+        }
+
+        .steps h3 {
+            margin-bottom: 10px
+        }
+
+        .steps svg {
+            color: var(--p);
+            width: 32px;
+            height: 32px;
+            margin-bottom: 16px
+        }
+
+        label {
+            display: block;
+            margin: 12px 0
+        }
+
+        label input,
+        label select {
+            display: block;
+            width: 100%;
+            margin-top: 6px
+        }
+
+        label input[type=checkbox] {
+            display: inline;
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+            margin: 0 12px 0 0;
+            accent-color: var(--p)
+        }
+
+        progress {
+            accent-color: var(--p);
+            width: 100%
+        }
+
+        details {
+            border-bottom: 1px solid #123D9126;
+            padding: 20px 0
+        }
+
+        summary {
+            font-size: 19px;
+            font-weight: 600;
+            list-style: none
+        }
+
+        summary:after {
+            content: '+';
+            float: right;
+            color: var(--p)
+        }
+
+        details[open] summary:after {
+            content: '−'
+        }
+
+        details p {
+            margin-top: 12px;
+            animation: enter .4s
+        }
+
+        .end {
+            background: var(--p);
+            color: white;
+            text-align: center
+        }
+
+        .end .btn {
+            margin-top: 12px
+        }
+
+        footer {
+            padding: 48px 0
+        }
+
+        footer .head {
+            flex-wrap: wrap
+        }
+
+        footer p {
+            margin-top: 24px;
+            font-size: 14px
+        }
+
+        dialog {
+            padding: 32px;
+            width: min(92%, 510px);
+            color: inherit;
+            overflow: auto
+        }
+
+        dialog[open] {
+            animation: enter .3s
+        }
+
+        dialog::backdrop {
+            background: #123D9177;
+            backdrop-filter: blur(5px)
+        }
+
+        dialog h2 {
+            font-size: 32px;
+            margin-right: 35px
+        }
+
+        dialog .close {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            font-size: 28px
+        }
+
+        dialog .btn {
+            margin-top: 15px
+        }
+
+        dialog .head {
+            padding: 14px 0;
+            border-bottom: 1px solid #123D9126
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: .75s
+        }
+
+        .show {
+            opacity: 1;
+            transform: none
+        }
+
+        .grid>* {
+            animation: enter .48s both
+        }
+
+        .grid>*:nth-child(2) {
+            animation-delay: .09s
+        }
+
+        .grid>*:nth-child(3) {
+            animation-delay: .18s
+        }
+
+        @keyframes enter {
+            from {
+                opacity: 0;
+                translate: 0 22px
+            }
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-10px) rotate(.6deg)
+            }
+        }
+
+        @keyframes draw {
+            from {
+                stroke-dashoffset: 360
+            }
+        }
+
+        @media(max-width:1080px) {
+            .wrap {
+                width: 92%
+            }
+
+            .hero .btn {
+                padding: 14px;
+                font-size: 15px
+            }
+
+            nav {
+                gap: 16px
+            }
+
+            .brand {
+                font-size: 21px
+            }
+
+            .courses {
+                gap: 9px
+            }
+
+            .courses button {
+                font-size: 14px
+            }
+
+            .hero {
+                min-height: 480px
+            }
+        }
+
+        @media(max-width:940px) {
+            header nav {
+                display: none
+            }
+
+            header nav.open {
+                display: grid;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background: white;
+                width: 100%;
+                padding: 24px;
+                box-shadow: 0 12px 18px #123D9110
+            }
+
+            nav a.active:after {
+                display: none
+            }
+
+            .menu {
+                display: block
+            }
+
+            .courses,
+            .grid {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            h1 {
+                font-size: 6.5vw
+            }
+
+            .actions {
+                gap: 8px
+            }
+
+            .hero .btn {
+                padding: 13px 10px;
+                font-size: 14px
+            }
+
+            .hero p {
+                font-size: 16px
+            }
+
+            .split {
+                gap: 5%
+            }
+        }
+
+        @media(max-width:760px) {
+            .wrap {
+                width: 89%
+            }
+
+            header .row {
+                height: 68px;
+                gap: 14px
+            }
+
+            header .btn {
+                display: none
+            }
+
+            .hero,
+            .split,
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .hero {
+                text-align: center;
+                padding: 42px 0 22px
+            }
+
+            .hero img {
+                max-width: 460px;
+                margin: 30px auto 0
+            }
+
+            .hero p {
+                margin: 0 auto 24px
+            }
+
+            .actions {
+                justify-content: center
+            }
+
+            h1 {
+                font-size: min(11.8vw, 66px);
+                margin: 20px 0 24px
+            }
+
+            .hero .btn {
+                padding: 14px 12px
+            }
+
+            .hero .btn svg {
+                width: 17px
+            }
+
+            .courses {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            section,
+            .streams {
+                padding: 50px 0
+            }
+
+            .split {
+                gap: 28px
+            }
+
+            .filters>* {
+                width: 100%;
+                flex: auto
+            }
+
+            footer nav {
+                flex-wrap: wrap
+            }
+
+            .head {
+                gap: 10px
+            }
+
+            .streams h2 {
+                margin-bottom: 22px
+            }
+
+            .steps {
+                gap: 30px
+            }
+
+            .brand {
+                font-size: 20px
+            }
+
+            .brand svg {
+                width: 34px
+            }
+
+            .badge {
+                font-size: 13px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @media(max-width:410px) { 
+            .hero .btn {
+                width: 100%
+            }
+
+            .actions {
+                max-width: 310px;
+                margin: auto
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="studio.css">
+    <link rel="stylesheet" href="explore.css">
+    <link rel="stylesheet" href="motion.css">
+    <link rel="stylesheet" href="glass.css">
+    <link rel="stylesheet" href="catalogue.css">
+    <meta name="description" content="Discover Admission Shell’s approach to college discovery and personal guidance.">
+    <link rel="stylesheet" href="about.css">
+</head>
+
+<body class="about-page">
+    <header>
+        <div class="wrap row"><a class="brand" href="index.html#home"><svg viewBox="0 0 48 48" aria-hidden="true"
+                    style="stroke:none;fill:var(--tangerine)">
+                    <path
+                        d="M1 10Q12 10 22 20V43Q13 33 1 33ZM47 10Q36 10 26 20V43Q35 33 47 33ZM24 15 16 7 24 0 32 7Z" />
+                </svg><span>Admission<span>Shell</span></span></a>
+            <nav><a href="index.html#home">Home</a><a href="about.html" class="active" aria-current="page">About
+                    Us</a><a href="colleges.html">Colleges</a><a href="index.html#courses">Streams</a><a
+                    href="index.html#counselling">Counselling</a><a href="index.html#faq">FAQs</a><a
+                    href="contact.html">Contact Us</a></nav>
+            <div class="row"><button class="saved" aria-label="Shortlist" onclick="shortlist()"
+                    data-icon="bookmark"></button><button class="btn" onclick="book()">Book counselling</button><button
+                    class="menu" aria-label="Menu" onclick="nav.classList.toggle('open')" data-icon="menu"></button>
+            </div>
+        </div>
+    </header>
+    <main id="about-top">
+        <section class="about-hero">
+            <div class="hero-photo"><img src="campus-life.webp" alt="Students sharing a moment on campus"
+                    fetchpriority="high"></div>
+            <div class="hero-shade"></div>
+            <div class="wrap hero-inner">
+                <div class="about-intro">
+                    <div class="kicker">About Admission Shell</div>
+                    <h1>Your ambitions.<br><em>Our guidance.</em></h1>
+                    <p>From the first question to the next big decision, we're here to make your college journey
+                        clearer, more personal and more confident.</p>
+                    <div class="ab-actions"><button class="ab-btn" onclick="book()">Talk to a counsellor</button><a
+                            class="ab-btn ghost" href="#our-story">Get to know us</a></div>
+                </div>
+                <div class="hero-note"><span data-icon="cap"></span>
+                    <div><strong>Your future starts with clarity.</strong><small>Explore. Compare. Decide.</small></div>
+                </div><a class="scroll-cue" href="#our-story"><i></i>Scroll to explore</a>
+            </div>
+        </section>
+        <section class="ab-stats">
+            <div class="wrap stats-layout">
+                <div>
+                    <div class="kicker">At a glance</div>
+                    <h3>Explore your options</h3><small>Current demo catalogue</small>
+                </div>
+                <div class="stat"><span data-icon="cap"></span><strong data-count="6">6</strong><small>Academic
+                        streams</small></div>
+                <div class="stat"><span data-icon="book"></span><strong data-count="14">14</strong><small>Courses to
+                        explore</small></div>
+                <div class="stat"><span data-icon="pin"></span><strong data-count="6">6</strong><small>Sample college
+                        cities</small></div>
+            </div>
+        </section>
+        <section id="our-story" class="ab-section">
+            <div class="wrap ab-split">
+                <div class="story-image reveal-ab"><img src="advice.webp"
+                        alt="A student and parent discussing education options with a counsellor" loading="lazy">
+                    <div class="image-note"><span data-icon="headset"></span>
+                        <div><strong>One conversation can change everything.</strong><small>Personal guidance, at your
+                                pace.</small></div>
+                    </div>
+                </div>
+                <article class="reveal-ab">
+                    <div class="kicker">Our story</div>
+                    <h2>Big decisions deserve <em>better guidance.</em></h2>
+                    <p>Choosing a degree is one of the most important steps in a student's life. Between entrance exams,
+                        course options, fees and deadlines, finding a clear direction can feel overwhelming.</p>
+                    <p>Admission Shell is designed to bring college discovery and personal guidance into one place,
+                        helping students and families understand their options before taking the next step.</p><a
+                        class="ab-link" href="colleges.html">Discover the college finder</a>
+                </article>
+            </div>
+        </section>
+        <section class="ab-section purpose">
+            <div class="wrap">
+                <div class="reveal-ab ab-heading">
+                    <div class="kicker">What drives us</div>
+                    <h2>A future built on <em>informed choices.</em></h2>
+                </div>
+                <div class="purpose-grid">
+                    <article class="purpose-card reveal-ab">
+                        <div class="orbit"></div><span data-icon="compass"></span>
+                        <div>
+                            <h3>Our mission</h3>
+                            <p>Make college discovery and admission guidance easier to understand, so students can move
+                                forward with confidence.</p>
+                        </div>
+                    </article>
+                    <article class="purpose-card reveal-ab">
+                        <div class="orbit orange"></div><span data-icon="target"></span>
+                        <div>
+                            <h3>Our vision</h3>
+                            <p>A world where every student has access to clear educational choices and the support to
+                                pursue a future that fits them.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="ab-section">
+            <div class="wrap">
+                <div class="ab-heading heading-split reveal-ab">
+                    <div>
+                        <div class="kicker">Why Admission Shell?</div>
+                        <h2>Designed around <em>the student.</em></h2>
+                    </div>
+                    <p>Practical tools and guidance to make a complicated process feel a little simpler.</p>
+                </div>
+                <div class="value-grid">
+                    <article class="value-card value-main reveal-ab"><img src="slide1.webp"
+                            alt="Engineering student working in a lab" loading="lazy">
+                        <div><span data-icon="compass"></span>
+                            <h3>Discover what fits you</h3>
+                            <p>Explore Engineering, Medical, Management and other streams based on your interests.</p><a
+                                class="ab-link" href="index.html#courses">Explore streams</a>
+                        </div>
+                    </article>
+                    <article class="value-card reveal-ab"><span data-icon="headset"></span>
+                        <h3>1-to-1 guidance</h3>
+                        <p>Discuss your goals, questions and priorities in a dedicated counselling session.</p>
+                    </article>
+                    <article class="value-card reveal-ab"><span data-icon="wallet"></span>
+                        <h3>Clarity on costs</h3>
+                        <p>Think through tuition, housing and other costs before deciding.</p>
+                    </article>
+                    <article class="value-card wide-value reveal-ab"><span data-icon="file"></span>
+                        <div>
+                            <h3>Prepare with confidence</h3>
+                            <p>Organise key documents, compare options and plan your next steps.</p>
+                        </div><a class="ab-link" href="index.html#checklist">Open checklist</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="ab-section journey">
+            <div class="wrap ab-split journey-grid">
+                <article class="reveal-ab journey-heading">
+                    <div class="kicker">The journey we're building</div>
+                    <h2>From curiosity<br>to <em>confidence.</em></h2>
+                    <p>Every student's path is different. These are the steps we want to make easier for you.</p><a
+                        class="ab-btn" href="colleges.html">Start exploring</a>
+                </article>
+                <div class="timeline">
+                    <div class="timeline-track"></div>
+                    <article class="timeline-item reveal-ab"><span data-icon="compass"></span>
+                        <div>
+                            <h3>Explore your interests</h3>
+                            <p>Discover streams and courses that match what excites you.</p>
+                        </div>
+                    </article>
+                    <article class="timeline-item reveal-ab"><span data-icon="book"></span>
+                        <div>
+                            <h3>Build a shortlist</h3>
+                            <p>Compare colleges, locations, course options and priorities.</p>
+                        </div>
+                    </article>
+                    <article class="timeline-item reveal-ab"><span data-icon="headset"></span>
+                        <div>
+                            <h3>Speak to a counsellor</h3>
+                            <p>Ask questions and think through the choices with personal guidance.</p>
+                        </div>
+                    </article>
+                    <article class="timeline-item reveal-ab"><span data-icon="file"></span>
+                        <div>
+                            <h3>Prepare for your next step</h3>
+                            <p>Get organised around eligibility, deadlines and admission documents.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="ab-section">
+            <div class="wrap ab-split people-grid">
+                <article class="reveal-ab">
+                    <div class="kicker">The people behind your journey</div>
+                    <h2>Guidance with a <em>human touch.</em></h2>
+                    <p>Our counselling approach is built around three kinds of support. Find a space to discuss your
+                        aspirations and work through practical admission questions.</p>
+                    <div class="roles">
+                        <div><span data-icon="headset"></span>
+                            <div>
+                                <h3>Student guidance</h3>
+                                <p>Explore interests and career directions.</p>
+                            </div>
+                        </div>
+                        <div><span data-icon="book"></span>
+                            <div>
+                                <h3>College &amp; course discovery</h3>
+                                <p>Understand the options on your shortlist.</p>
+                            </div>
+                        </div>
+                        <div><span data-icon="file"></span>
+                            <div>
+                                <h3>Admission preparation</h3>
+                                <p>Work through documents and next steps.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <figure class="team-photo reveal-ab"><img src="team-about.webp"
+                        alt="Illustrative image of education professionals working together" loading="lazy">
+                    <figcaption>Illustrative team photography</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="ab-section students" id="student-journeys">
+            <div class="wrap">
+                <div class="ab-heading heading-split reveal-ab">
+                    <div>
+                        <div class="kicker">Student journeys</div>
+                        <h2>Different dreams.<br><em>Shared questions.</em></h2>
+                    </div>
+                    <p>Illustrative student scenarios showing how counselling can help at different stages of college
+                        discovery.</p>
+                </div>
+                <div class="student-carousel reveal-ab" aria-roledescription="carousel"
+                    aria-label="Illustrative student scenarios">
+                    <article class="student-panel"><img src="slide0.webp" alt="Medical student" loading="lazy">
+                        <div><small>Medical aspirant</small>
+                            <h3>“Which path in healthcare is right for me?”</h3>
+                            <p>Explore MBBS, BDS and nursing options, compare eligibility requirements and plan how to
+                                prepare.</p><button class="ab-link" onclick="book('Medical')">Discuss medical
+                                courses</button>
+                        </div>
+                    </article>
+                    <article class="student-panel" hidden><img src="slide1.webp" alt="Engineering student"
+                            loading="lazy">
+                        <div><small>Engineering aspirant</small>
+                            <h3>“How do I choose the right branch?”</h3>
+                            <p>Compare computer science, mechanical and civil engineering, and weigh course content
+                                against your interests.</p><button class="ab-link" onclick="book('Engineering')">Discuss
+                                engineering courses</button>
+                        </div>
+                    </article>
+                    <article class="student-panel" hidden><img src="slide2.webp" alt="Management student"
+                            loading="lazy">
+                        <div><small>Management aspirant</small>
+                            <h3>“Where should I start with business studies?”</h3>
+                            <p>Understand BBA and MBA pathways, shortlist campuses and discuss future study goals.</p>
+                            <button class="ab-link" onclick="book('Management')">Discuss management courses</button>
+                        </div>
+                    </article>
+                    <div class="student-controls">
+                        <div class="student-dots"><button aria-label="Medical scenario" data-slide="0"
+                                aria-current="true"></button><button aria-label="Engineering scenario" data-slide="1"
+                                aria-current="false"></button><button aria-label="Management scenario" data-slide="2"
+                                aria-current="false"></button></div>
+                        <div class="student-buttons"><button id="prev-student"
+                                aria-label="Previous scenario">‹</button><button id="pause-student"
+                                aria-label="Pause scenarios">Ⅱ</button><button id="next-student"
+                                aria-label="Next scenario">›</button></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="ab-section ab-cta">
+            <div class="wrap ab-split">
+                <div class="cta-orbit" aria-hidden="true"></div>
+                <article class="reveal-ab">
+                    <div class="kicker">Your next step</div>
+                    <h2>Let's shape<br><em>your future.</em></h2>
+                    <p>Have questions about college admissions? Start with a personal conversation about your goals.</p>
+                    <button class="ab-btn" onclick="book()">Book a counselling session</button>
+                </article>
+                <article class="cta-glass reveal-ab"><span data-icon="headset"></span>
+                    <h3>Make time for your future.</h3>
+                    <p>Bring your questions about courses, colleges and applications.</p><a
+                        href="index.html#counselling" class="ab-link">How counselling works</a>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div class="footgrid">
+                <div class="identity">
+                    <p>Personal guidance for students exploring colleges and courses across India.</p>
+                </div>
+                <div>
+                    <h3>Explore</h3><a href="about.html">About us</a><a href="colleges.html">College finder</a><a
+                        href="index.html#courses">All streams</a><button onclick="shortlist()">Saved colleges</button>
+                </div>
+                <div>
+                    <h3>Popular streams</h3><button onclick="explore(0)">Medical</button><button
+                        onclick="explore(1)">Engineering</button><button onclick="explore(2)">Management</button>
+                </div>
+                <div>
+                    <h3>Student resources</h3><a href="index.html#guide">Admission guide</a><a
+                        href="index.html#checklist">Document checklist</a><a href="index.html#faq">FAQs</a>
+                </div>
+                <div>
+                    <h3>Need guidance?</h3><a href="contact.html">Contact us</a><a href="index.html#counselling">1-to-1
+                        counselling</a><button onclick="book()">Plan a session</button>
+                </div>
+            </div>
+            <div class="bottom head"><span>© 2027 Admission Shell</span><button onclick="privacy()">Privacy &amp; local
+                    data</button><button onclick="notice()">Admissions disclaimer</button><a href="#about-top">Back to
+                    top</a></div>
+        </div>
+    </footer>
+    <dialog><button class="close" onclick="modal.close()" aria-label="Close">×</button>
+        <div id="content"></div>
+    </dialog>
+    <script src="about.js"></script>
+</body>
+
+</html>
