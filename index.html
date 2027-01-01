@@ -826,8 +826,7 @@
                         d="M1 10Q12 10 22 20V43Q13 33 1 33ZM47 10Q36 10 26 20V43Q35 33 47 33ZM24 15 16 7 24 0 32 7Z" />
                 </svg><span>College Career <span>Trust</span></span></a>
             <nav><a href="#home" class="active">Home</a><a href="about.html">About Us</a><a
-                    href="colleges.html">Colleges</a><a href="#courses">Streams</a><a
-                    href="#counselling">Counselling</a><a href="#faq">FAQs</a><a href="contact.html">Contact Us</a>
+                    href="colleges.html">Colleges</a><a href="contact.html">Contact Us</a>
             </nav>
             <div class="row"><button class="saved" aria-label="Shortlist" onclick="shortlist()"
                     data-icon="bookmark"></button><button class="btn" onclick="book()">Book counselling</button><button
@@ -853,11 +852,55 @@
                 </article>
                 <div class="deck head">
                     <div class="choices" role="group" aria-label="Show a stream"></div>
-                    <!-- <div class="meter"><span id="num">01</span>
-                        <div class="line">
-                            <div></div>
-                        </div>03<button id="pause" class="glass" aria-label="Pause slideshow"></button>
-                    </div> -->
+                </div>
+            </div>
+        </section>
+
+        <section class="college-marquee" aria-label="Featured partner colleges">
+            <div class="wrap marquee-head">
+                <span class="season">Featured campuses</span>
+                <p>Explore leading institutions across India</p>
+            </div>
+            <div class="marquee-viewport">
+                <div class="marquee-track">
+                    <div class="marquee-group">
+                        <a class="marquee-card" href="colleges.html"><img src="campus0.webp"
+                                alt="Cedar Valley Institute campus" loading="lazy"><span><strong>Cedar Valley
+                                    Institute</strong><small>Bengaluru</small></span></a>
+                        <a class="marquee-card" href="colleges.html"><img src="campus1.webp"
+                                alt="Whitefield University campus" loading="lazy"><span><strong>Whitefield
+                                    University</strong><small>Chennai</small></span></a>
+                        <a class="marquee-card" href="colleges.html"><img src="campus2.webp"
+                                alt="Greenview College campus" loading="lazy"><span><strong>Greenview
+                                    College</strong><small>Pune</small></span></a>
+                        <a class="marquee-card" href="colleges.html"><img src="campus3.webp"
+                                alt="Eastbridge University campus" loading="lazy"><span><strong>Eastbridge
+                                    University</strong><small>Kolkata</small></span></a>
+                        <a class="marquee-card" href="colleges.html"><img src="campus4.webp"
+                                alt="Lakecrest Institute campus" loading="lazy"><span><strong>Lakecrest
+                                    Institute</strong><small>Hyderabad</small></span></a>
+                        <a class="marquee-card" href="colleges.html"><img src="campus5.webp"
+                                alt="Aravalli College campus" loading="lazy"><span><strong>Aravalli
+                                    College</strong><small>Jaipur</small></span></a>
+                    </div>
+                    <div class="marquee-group" aria-hidden="true">
+                        <a class="marquee-card" href="colleges.html" tabindex="-1"><img src="campus0.webp" alt=""
+                                loading="lazy"><span><strong>Cedar Valley
+                                    Institute</strong><small>Bengaluru</small></span></a>
+                        <a class="marquee-card" href="colleges.html" tabindex="-1"><img src="campus1.webp" alt=""
+                                loading="lazy"><span><strong>Whitefield
+                                    University</strong><small>Chennai</small></span></a>
+                        <a class="marquee-card" href="colleges.html" tabindex="-1"><img src="campus2.webp" alt=""
+                                loading="lazy"><span><strong>Greenview College</strong><small>Pune</small></span></a>
+                        <a class="marquee-card" href="colleges.html" tabindex="-1"><img src="campus3.webp" alt=""
+                                loading="lazy"><span><strong>Eastbridge
+                                    University</strong><small>Kolkata</small></span></a>
+                        <a class="marquee-card" href="colleges.html" tabindex="-1"><img src="campus4.webp" alt=""
+                                loading="lazy"><span><strong>Lakecrest
+                                    Institute</strong><small>Hyderabad</small></span></a>
+                        <a class="marquee-card" href="colleges.html" tabindex="-1"><img src="campus5.webp" alt=""
+                                loading="lazy"><span><strong>Aravalli College</strong><small>Jaipur</small></span></a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -895,6 +938,7 @@
                 </div>
                 <div class="catalogue"><span id="found" role="status"></span><span>Sample catalogue</span></div>
                 <div class="grid" id="results"></div>
+                <div class="results-footer"><a class="btn" href="colleges.html" data-icon="search">Explore all colleges in directory</a></div>
             </div>
         </section>
         <section id="counselling">
@@ -1035,7 +1079,8 @@
                         counselling</a><button onclick="book()">Plan a session</button>
                 </div>
             </div>
-            <div class="bottom head"><span>© 2027 College Career Trust</span><button onclick="privacy()">Privacy &amp; local
+            <div class="bottom head"><span>© 2027 College Career Trust</span><button onclick="privacy()">Privacy &amp;
+                    local
                     data</button><button onclick="notice()">Admissions disclaimer</button><a href="#home">Back to
                     top</a></div>
         </div>
